@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Erum 💖</title>
+
+<style>
+body {
+
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fceff9, #e0c3fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+  overflow: hidden;
+}
+
+p {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 26px;
+}
+
+/* card */
+.card {
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ff9a9e, #a18cd1);
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0.4;
+}
+.card {
+  background: #fffafc;
+  padding: 22px;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* polaroid */
+.polaroid {
+  background: white;
+  padding: 10px 10px 25px 10px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  margin-bottom: 15px;
+  transform: rotate(-2deg);
+  transition: all 0.5s ease;
+}
+
+.polaroid.alt {
+  transform: rotate(2deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+}
+
+/* text */
+h2 {
+  color: #5a4e7c;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 14.5px;
+  color: #6b6b7a;
+  min-height: 80px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* button */
+button {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* final */
+#final {
+  display: none;
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: rgba(255, 182, 193, 0.6);
+  animation: floatUp 6s linear infinite;
+}
+.polaroid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+}
+
+.caption {
+font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 20px;
+  color: #888;
+  margin-top: 6px;
+}
+.sparkle {
+  position: absolute;
+  color: rgba(255,255,255,0.7);
+  animation: sparkleFloat 5s linear infinite;
+}
+
+@keyframes sparkleFloat {
+  0% { transform: translateY(100vh); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="main">
+
+  <div class="polaroid" id="polaroid">
+    <p class="caption">our chaos 💫</p>
+    <img id="photo" src="1.jpeg">
+  </div>
+
+  <h2>Our Trio (PEM) 💖</h2>
+  <p id="text">Tap when you are ready...</p>
+  <button onclick="next()">Next</button>
+
+</div>
+
+<div id="final" class="card">
+  <h2>Erum 💖</h2>
+  <p>
+    We may not be in the same place anymore...<br><br>
+    Different countries... different lives...<br><br>
+    but that never changed what we are.<br><br>
+    From India to Qatar... across miles and seas...<br><br>
+    you are never alone in this.<br><br>
+    We are still right here with you.<br><br>
+    Always.
+  </p>
+</div>
+
+<script>
+
+const story = [
+  "It started in school... three random people becoming one trio 😄",
+  "From sharing lunches to laughing at everything...",
+  "Those normal days became our best memories ✨",
+  "We never really thought about distance back then...",
+  "Now life looks different... different paths 🌍",
+  "India... Qatar... miles and seas apart",
+  "But somehow... this didnt change",
+  "We are still your people",
+  "And we are still right here with you 💖"
+];
+
+const images = [
+  "1.jpeg",
+  "4.jpeg",
+  "3.jpeg",
+  "6.jpeg",
+  "7.jpeg",
+  "8.jpeg",
+  "1.jpeg"
+];
+
+let i = 0;
+let typing = false;
+
+function next() {
+  if (typing) return;
+
+  const text = document.getElementById("text");
+  const photo = document.getElementById("photo");
+  const polaroid = document.getElementById("polaroid");
+
+  if (i < images.length) {
+
+    typing = true;
+    typeEffect(story[i], text);
+
+    photo.style.opacity = 0;
+
+    setTimeout(() => {
+      photo.src = images[i];
+
+      // alternate tilt
+      if (i % 2 === 0) {
+        polaroid.classList.remove("alt");
+      } else {
+        polaroid.classList.add("alt");
+      }
+
+      // alignment fixes
+      photo.style.objectPosition = "center";
+      photo.style.transform = "scale(1)";
+
+      if (images[i] === "1.jpeg") {
+        photo.style.objectPosition = "center 30%";
+        photo.style.transform = "scale(1.1)";
+      }
+
+      if (images[i] === "4.jpeg") {
+        photo.style.objectPosition = "center 30%";
+        photo.style.transform = "scale(1.1)";
+      }
+
+      if (images[i] === "8.jpeg") {
+        photo.style.objectPosition = "center 40%";
+        photo.style.transform = "scale(1.15)";
+      }
+
+      photo.style.opacity = 1;
+    }, 300);
+
+    i++;
+
+  } else {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("final").style.display = "block";
+  }
+}
+
+// typing effect
+function typeEffect(message, element) {
+  element.innerHTML = "";
+  let j = 0;
+
+  let interval = setInterval(() => {
+    element.innerHTML += message[j];
+    j++;
+    if (j >= message.length) {
+      clearInterval(interval);
+      typing = false;
+    }
+  }, 25);
+}
+
+// floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 10 + 12) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 800);
+
+setInterval(() => {
+  let s = document.createElement("div");
+  s.className = "sparkle";
+  s.innerHTML = "✨";
+  s.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(s);
+
+  setTimeout(() => s.remove(), 5000);
+}, 1200);
+
+</script>
+
+</body>
+</html>
